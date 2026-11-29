@@ -94,7 +94,7 @@ def test_an_xdg_root_outside_the_orchestration_data_dir_is_refused():
         nd.check_xdg_root(base / ".." / "escape" / "xdg", base)
 
 
-MAIN = Path("/home/light/Projects/anki_miner_game")
+MAIN = Path("/home/zerolight/Projects/anki_miner_game")
 LONGEST_CALLER = "e1-m1-exit-linux"  # the longest slug the plan gives a nested display
 
 

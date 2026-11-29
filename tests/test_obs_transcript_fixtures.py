@@ -217,7 +217,8 @@ def test_authentication_is_redacted(name):
 @pytest.mark.parametrize("name", EXPECTED)
 def test_the_owners_home_is_rewritten(name):
     text = (FIXTURES / name).read_text(encoding="utf-8")
-    assert "/home/light" not in text
+    for home in ("/home/light", "/home/zerolight"):  # the owner's home before and after the rename
+        assert home not in text
     assert "\r\n" not in text.replace("\\r\\n", "")  # xcomposite values keep their escaped \r\n
 
 

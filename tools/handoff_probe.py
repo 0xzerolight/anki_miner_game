@@ -19,7 +19,7 @@ Run it with Anki Miner's interpreter from this repository's root, read-only, wit
 (it refuses to run otherwise, and never writes ``.pyc`` files into Anki Miner's checkout)::
 
     env HOME=$P/home ANKI_MINER_HOME=$P/amhome TMPDIR=$P/tmp \\
-      /home/light/Projects/anki_miner/.venv/bin/python -B -m tools.handoff_probe \\
+      /home/zerolight/Projects/anki_miner/.venv/bin/python -B -m tools.handoff_probe \\
       --game-dir "$ROOT/Title" --work $P/work [--clips 3] [--json REPORT.json]
 
 Exit 0 when every check passes, 1 when one fails, 2 when it refuses to run.

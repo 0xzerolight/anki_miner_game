@@ -2,7 +2,7 @@
 
 Dev-only tools for the M0 spikes (R1 clock and sync, R2 OBS behaviour, R3 owocr) and for E1.
 None of this ships. Run everything from a worktree root with the project interpreter,
-`/home/light/Projects/anki_miner_game/.venv/bin/python` (written `python` below).
+`/home/zerolight/Projects/anki_miner_game/.venv/bin/python` (written `python` below).
 
 | Tool | Purpose |
 |---|---|
@@ -31,15 +31,15 @@ Rules:
   owner's files yourself. Besides the KDE and GTK files and the doc mount, it watches the app's
   default home and output root, `~/.anki_miner_game` and `~/Videos/Anki Miner Game`.
 - The orchestrator's watchdog flags any nested kwin whose `XDG_CONFIG_HOME` is outside
-  `/home/light/Projects/anki_miner_game/.orchestration/m0/data`, or that uses the owner's session
+  `/home/zerolight/Projects/anki_miner_game/.orchestration/m0/data`, or that uses the owner's session
   bus. The tool refuses such a root before starting anything.
 
 ## Nested display
 
 ```
-python tools/nested_display.py guard --save /home/light/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/guard-before.json
+python tools/nested_display.py guard --save /home/zerolight/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/guard-before.json
 python tools/nested_display.py run --caller r1-clock -- CMD ARGS...
-python tools/nested_display.py guard --baseline /home/light/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/guard-before.json
+python tools/nested_display.py guard --baseline /home/zerolight/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/guard-before.json
 ```
 
 `run` starts the display, runs `CMD` inside it and tears everything down when `CMD` exits. For
@@ -47,8 +47,8 @@ work spread over several shell calls, keep a display with `serve` (in the backgr
 programs in it with `exec`:
 
 ```
-python tools/nested_display.py serve --caller r1-clock --env-file /home/light/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/nested.json
-python tools/nested_display.py exec --env-file /home/light/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/nested.json -- CMD ARGS...
+python tools/nested_display.py serve --caller r1-clock --env-file /home/zerolight/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/nested.json
+python tools/nested_display.py exec --env-file /home/zerolight/Projects/anki_miner_game/.orchestration/m0/data/r1-clock/nested.json -- CMD ARGS...
 kill -TERM <serve pid>      # tears down the display and everything started in it
 ```
 
@@ -160,7 +160,7 @@ Consequences:
 inside it, and start OBS yourself (in the background) before the app:
 
 ```
-D=/home/light/Projects/anki_miner_game/.orchestration/m0/data/e1-linux-exit
+D=/home/zerolight/Projects/anki_miner_game/.orchestration/m0/data/e1-linux-exit
 mkdir -p $D/home && printf '{"schema": 1, "output_root": "%s"}\n' $D/recordings > $D/home/config.json
 python tools/nested_display.py exec --env-file $D/nested.json -- \
   flatpak run --die-with-parent --nosocket=wayland --socket=x11 --no-documents-portal \

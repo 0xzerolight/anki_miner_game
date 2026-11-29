@@ -37,7 +37,7 @@ straight to OBS and is not in the transcripts.
   (done by the recorder). No password appears anywhere.
 - Host paths, longest prefix first: the run's app record folder becomes
   `/home/user/Videos/Anki Miner Game/_incoming` (spec 5 default `output_root`), the user profile's
-  record folder becomes `/home/user/Videos`, and any other `/home/light` becomes `/home/user`.
+  record folder becomes `/home/user/Videos`, and any other path under the owner's home (`/home/light`, now `/home/zerolight`) becomes `/home/user`.
 - Nothing else. Window ids (xids), UUIDs, file names and timings are as recorded.
 
 ## OBS states the scenarios start from
@@ -86,5 +86,5 @@ straight to OBS and is not in the transcripts.
 
 The driver that ran these scenarios is not part of the repository; it is kept with the raw runs
 (recordings, OBS logs, ffprobe output, per-step logs) under
-`/home/light/Projects/anki_miner_game/.orchestration/m0/data/r2-obs-behaviour/`
+`/home/zerolight/Projects/anki_miner_game/.orchestration/m0/data/r2-obs-behaviour/`
 (`driver/r2_driver.py`, `driver/campaign.py`, `driver/build_fixtures.py`).

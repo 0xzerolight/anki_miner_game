@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.." || exit 2
 BIN="./.venv/bin/"
 if [ ! -x "${BIN}python" ]; then
   echo "health.sh: no ${BIN}python here; symlink the shared venv:" >&2
-  echo "  ln -sfn /home/light/Projects/anki_miner_game/.venv $(pwd)/.venv" >&2
+  echo "  ln -sfn /home/zerolight/Projects/anki_miner_game/.venv $(pwd)/.venv" >&2
   exit 2
 fi
 
