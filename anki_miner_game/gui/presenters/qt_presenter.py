@@ -18,21 +18,21 @@ from anki_miner_game.models.messages import AppState, Banner, SourceStatus
 class PresenterSignals(QObject):
     """One signal per ``Presenter`` method, with the method's arguments. Build it on the main thread."""
 
-    state_changed = pyqtSignal(object, object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    state_changed = pyqtSignal(object, object)
     """``(AppState, slug | None)``."""
-    source_status = pyqtSignal(object, object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    source_status = pyqtSignal(object, object)
     """``(source_id, SourceStatus)``."""
-    line_accepted = pyqtSignal(object, object, object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    line_accepted = pyqtSignal(object, object, object)
     """``(GameLine, offset_ms | None, replaces_previous)``."""
-    banner = pyqtSignal(object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    banner = pyqtSignal(object)
     """``Banner``."""
-    banner_cleared = pyqtSignal(object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    banner_cleared = pyqtSignal(object)
     """``key``."""
-    session_finished = pyqtSignal(object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    session_finished = pyqtSignal(object)
     """``manifest_path``."""
-    vad_progress = pyqtSignal(object, object, object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    vad_progress = pyqtSignal(object, object, object)
     """``(manifest_path, done_ms, total_ms | None)``."""
-    vad_finished = pyqtSignal(object, object)  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    vad_finished = pyqtSignal(object, object)
     """``(manifest_path, VadState)``."""
 
 

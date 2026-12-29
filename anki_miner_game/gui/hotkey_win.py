@@ -16,7 +16,7 @@ import itertools
 import logging
 import string
 import sys
-from collections.abc import Callable
+from collections.abc import Buffer, Callable
 from ctypes import wintypes
 from dataclasses import dataclass
 from typing import Final, Protocol
@@ -175,7 +175,7 @@ class _WmHotkeyFilter(QAbstractNativeEventFilter):
         self._on_hotkey = on_hotkey
 
     def nativeEventFilter(
-        self, event_type: QByteArray | bytes | bytearray | memoryview, message: sip.voidptr | None
+        self, event_type: QByteArray | Buffer, message: sip.voidptr | None
     ) -> tuple[bool, sip.voidptr]:
         if message is not None and QByteArray(event_type).data() in _MSG_EVENT_TYPES:
             msg = wintypes.MSG.from_address(int(message))
@@ -192,10 +192,10 @@ class GlobalHotkey(QObject):
     and the native event filter sees only the main thread's. Unregisters when the application quits.
     """
 
-    activated = pyqtSignal()  # type: ignore[call-arg]  # PyQt6 6.12 stubs: arguments= made required
+    activated = pyqtSignal()
 
     def __init__(self, parent: QObject | None = None, *, api: HotkeyApi | None = None) -> None:
-        super().__init__(parent)  # type: ignore[arg-type]  # PyQt6 6.12 stubs: parent typed Self
+        super().__init__(parent)
         app: QCoreApplication | None = QCoreApplication.instance()
         if app is None:
             raise RuntimeError("GlobalHotkey needs a QApplication")
